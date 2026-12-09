@@ -5,7 +5,6 @@ import {
   favorites,
   projectNorthwind,
   chatList,
-  channelPostsByContact,
   sessionMessages,
   promptSuggestions,
   copilotAgent,
@@ -19,6 +18,7 @@ import SessionsRail from './SessionsRail'
 import AgentsRail from './AgentsRail'
 import PromptSuggestions from './PromptSuggestions'
 import ChannelThreadRail from './ChannelThreadRail'
+import useChannelPosts from './useChannelPosts'
 import ChatHeader from './ChatHeader'
 import Compose from './Compose'
 import './ChatView.css'
@@ -96,7 +96,8 @@ export default function ChatView({
   const isAgent = activeContact.isAgent && !activeContact.isGroup
   const isChannel = !!activeContact.isChannel
   const isGroup = !!activeContact.isGroup
-  const channelPosts = isChannel ? channelPostsByContact[activeChatId] || [] : null
+  const { posts: channelPosts, send: sendChannelMessage, settingsFor } = useChannelPosts(activeChatId)
+  const channelPostCount = channelPosts.length
   const hasSessions = isAgent && sessions[activeChatId]
 
   const [extraMessages, setExtraMessages] = useState({})
@@ -190,7 +191,7 @@ export default function ChatView({
       return
     }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [extraMessages, activeChatId, activeSessionId, mainTypingAgentId, highlightMessageId])
+  }, [extraMessages, activeChatId, activeSessionId, mainTypingAgentId, highlightMessageId, channelPostCount])
 
   // Mirror the rail's Jira thread messages back into the source chat's
   // session so the conversation is discoverable from Jira's sessions list.
@@ -454,6 +455,15 @@ export default function ChatView({
     setInputValue('')
     setComposeMention(null)
 
+    if (isChannel) {
+      const { id, openSettings } = sendChannelMessage(sentText.trim(), nowTimeStr())
+      if (openSettings) {
+        setChannelThreadPostId(id)
+        setThreadRailOpen(true)
+      }
+      return
+    }
+
     const isJiraInvocation = JIRA_FLOW_ENABLED && chatId === 11 && sentText.toLowerCase().includes('jira')
     if (isJiraInvocation) {
       startJiraDemoFlow(sentText)
@@ -655,6 +665,9 @@ export default function ChatView({
       )}
       {threadRailOpen && (
         <ChannelThreadRail
+          key={activeChatId}
+          onChannelReply={isChannel ? (text, id) => sendChannelMessage(text, nowTimeStr(), id) : undefined}
+          settingsFor={settingsFor}
           posts={isChannel ? channelPosts : groupThreadablePosts}
           initialPostId={channelThreadPostId}
           activeContact={activeContact}

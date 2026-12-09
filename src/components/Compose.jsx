@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import { IconButton, Send } from './common'
+import { SettingsSuggestion } from './GitHubSettingsCard'
 import { copilotLogo } from '../shared/assets'
 import './Compose.css'
 
@@ -18,6 +20,7 @@ export default function Compose({
   onSend,
   isChannel,
 }) {
+  const inputRef = useRef(null)
   const handleKeyDown = (e) => {
     if (e.key === 'Backspace' && value === '' && mention) {
       e.preventDefault()
@@ -38,10 +41,15 @@ export default function Compose({
     <div className="chat-compose">
       <div className="compose-box-wrap">
         <div className="compose-box">
+          {isChannel && <SettingsSuggestion value={value} onSelect={() => {
+            onChange('@GitHub settings')
+            inputRef.current?.focus()
+          }} />}
           {mention && (
             <span className="mention compose-mention">/{mention}</span>
           )}
           <input
+            ref={inputRef}
             type="text"
             className="compose-input"
             placeholder={placeholder}

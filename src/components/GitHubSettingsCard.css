@@ -1,0 +1,23 @@
+.adaptive-card.github-settings {
+  gap: 12px;
+  padding: 14px;
+  border-left: 1px solid #e0e0e0;
+  white-space: normal;
+}
+.github-settings section { display: grid; gap: 6px; }
+.github-settings section + section { border-top: 1px solid #e0e0e0; padding-top: 10px; }
+.github-settings select, .github-settings-actions button, .github-command {
+  font: inherit;
+  color: #242424;
+  background: white;
+  border: 1px solid #d1d1d1;
+  border-radius: 4px;
+  padding: 5px 8px;
+}
+.github-settings select { width: 100%; min-width: 0; font-weight: 400; }
+.github-settings p { margin: -6px 0 0; color: #616161; font-size: 12px; line-height: 17px; }
+.github-settings-actions { display: flex; gap: 8px; }
+.github-settings-actions button { padding-inline: 14px; font-weight: 600; cursor: pointer; }
+.github-settings-actions .github-primary, .github-settings-actions button[type=submit] { background: #5b5fc7; color: white; border-color: #5b5fc7; }
+.github-command { position: absolute; bottom: calc(100% + 4px); left: 0; cursor: pointer; box-shadow: 0 2px 6px #0002; }
+.channel-thread-rail-compose-box { position: relative; }

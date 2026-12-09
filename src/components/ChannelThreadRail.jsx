@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import MessageRow from './MessageRow'
+import { SettingsSuggestion } from './GitHubSettingsCard'
 import { IconButton, ChevronLeft, Close, Dots, Send } from './common'
 import './ChannelThreadRail.css'
 
@@ -12,7 +13,7 @@ import './ChannelThreadRail.css'
 // entirely. `initialPostId` opens the rail in detail mode for that post; if
 // it changes from the outside (e.g. an Activity event re-targets the rail),
 // the rail re-syncs to the new thread.
-export default function ChannelThreadRail({ posts, initialPostId, activeContact, onClose }) {
+export default function ChannelThreadRail({ posts, initialPostId, activeContact, onClose, onChannelReply, settingsFor }) {
   const [initialPostIdCursor, setInitialPostIdCursor] = useState(initialPostId)
   const [viewPostId, setViewPostId] = useState(initialPostId)
   if (initialPostIdCursor !== initialPostId) {
@@ -23,14 +24,15 @@ export default function ChannelThreadRail({ posts, initialPostId, activeContact,
   const [extraRepliesByPost, setExtraRepliesByPost] = useState({})
   const [input, setInput] = useState('')
   const endRef = useRef(null)
+  const inputRef = useRef(null)
 
   const post = viewPostId ? posts.find((p) => p.id === viewPostId) : null
   const extraReplies = post ? extraRepliesByPost[post.id] || [] : []
   const allReplies = post ? [...(post.replies || []), ...extraReplies] : []
 
   useEffect(() => {
-    if (post) endRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [extraReplies, post?.id])
+    endRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [allReplies.length, post?.id])
 
   const flattenSubject = (p) => {
     if (p.subject) return p.subject
@@ -44,6 +46,11 @@ export default function ChannelThreadRail({ posts, initialPostId, activeContact,
   const send = () => {
     const text = input.trim()
     if (!text || !post) return
+    if (onChannelReply) {
+      onChannelReply(text, post.id)
+      setInput('')
+      return
+    }
     const now = new Date()
     const time = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     setExtraRepliesByPost((prev) => ({
@@ -102,6 +109,7 @@ export default function ChannelThreadRail({ posts, initialPostId, activeContact,
                 <MessageRow
                   key={reply.id}
                   message={reply}
+                  githubSettings={onChannelReply && settingsFor(post.id)}
                   activeContact={activeContact}
                 />
               ))}
@@ -111,7 +119,12 @@ export default function ChannelThreadRail({ posts, initialPostId, activeContact,
 
           <div className="channel-thread-rail-compose">
             <div className="channel-thread-rail-compose-box">
+              {onChannelReply && <SettingsSuggestion value={input} onSelect={() => {
+                setInput('@GitHub settings')
+                inputRef.current?.focus()
+              }} />}
               <input
+                ref={inputRef}
                 type="text"
                 className="channel-thread-rail-input"
                 placeholder="Reply"

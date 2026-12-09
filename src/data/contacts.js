@@ -3,6 +3,7 @@ const base = import.meta.env.BASE_URL
 // Placeholder persona for the prototype. See PERSONA.md for the full
 // character sheet. Keep this fictional — the repo is published publicly.
 export const currentUser = {
+  id: 'alex-morgan',
   name: 'Alex Morgan',
   initials: 'AM',
   email: 'alex@morgancollective.co',
@@ -12,6 +13,7 @@ export const currentUser = {
 }
 
 export const contacts = [
+  { id: 'github', name: 'GitHub', isAgent: true, avatar: `${base}avatars/github.svg` },
   { id: 1, name: 'Sarah Chen', initials: 'SC', color: '#6264A7', status: 'available', avatar: `${base}avatars/sarah-chen.jpg` },
   { id: 2, name: 'Claude', initials: null, color: '#D97757', status: null, isAgent: true, logo: 'claude', avatar: `${base}avatars/claude.png`, description: 'AI assistant by Anthropic' },
   { id: 3, name: 'Emma Larsen', initials: 'EL', color: '#E74856', status: 'away', avatar: `${base}avatars/emma-larsen.jpg` },

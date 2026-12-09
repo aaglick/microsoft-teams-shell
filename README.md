@@ -14,6 +14,8 @@ A high-fidelity static shell of the Microsoft Teams Chat UI, meant as a starting
 
 Nothing is wired to a backend. The shell is static on purpose — prototypes stay small, fast, and easy to hand off.
 
+In a channel post or thread reply, send `@GitHub settings` for a requester-only Adaptive Card. The repository is optional; the channel model defaults to GPT-6.1 Sol until changed. Edits apply to new threads; existing threads keep their original settings. The non-public reply is simulated by filtering messages for the current mock viewer. Choices and channel conversations are stored in this browser, not on GitHub.
+
 ## Quick start
 
 Requires Node 20.19+ (Vite 8 requirement).

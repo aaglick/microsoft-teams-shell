@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { agentLogos } from '../shared/agentLogos'
-import { contacts, currentUser } from '../data/contacts'
+import { contacts, currentUser } from '../data'
+import GitHubSettingsCard from './GitHubSettingsCard'
 import { Avatar, LinkCard, PrivateDisclaimer, Check, ChainOfThought } from './common'
 import MessageActions from './MessageActions'
 
@@ -169,7 +170,7 @@ function ThreadReplyBadge({ reply, onClick }) {
   )
 }
 
-export default function MessageRow({ message, activeContact, onOpenThread }) {
+export default function MessageRow({ message, activeContact, onOpenThread, githubSettings }) {
   const isMe = message.senderId === 'me'
   const isMultiParty = activeContact.isGroup || activeContact.isChannel
   const sender = isMe
@@ -207,7 +208,7 @@ export default function MessageRow({ message, activeContact, onOpenThread }) {
         </div>
         <div className={`message-bubble ${message.isPrivate ? 'message-bubble-private' : ''}`}>
           <MessageActions onReact={toggleReaction} />
-          {message.isPrivate && <PrivateDisclaimer />}
+          {message.isPrivate && <PrivateDisclaimer text={message.recipientId ? 'Only you can see this message' : undefined} />}
           {message.forwardedFrom && (
             <div className="forwarded-message">
               <div className="forwarded-sender">{message.forwardedFrom.sender}</div>
@@ -223,7 +224,10 @@ export default function MessageRow({ message, activeContact, onOpenThread }) {
           {message.link && <LinkCard link={message.link} />}
           {message.cards && (
             <div className="message-cards">
-              {message.cards.map((card, i) => card.type === 'file' ? (
+              {message.cards.map((card, i) => card.type === 'github-settings' ? (
+                <GitHubSettingsCard key={`${i}:${githubSettings.repository}:${githubSettings.model}`}
+                  settings={githubSettings} onFinish={selection => githubSettings.finish(message.id, selection)} />
+              ) : card.type === 'file' ? (
                 <FileCard key={i} card={card} />
               ) : (
                 <div key={i} className="adaptive-card" style={{ borderLeftColor: card.accentColor }}>
