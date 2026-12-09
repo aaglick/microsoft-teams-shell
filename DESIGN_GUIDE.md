@@ -189,6 +189,8 @@ New-session empty state for an agent chat: centered 72px avatar + agent name + s
 
 ## Adaptive Cards
 
+The GitHub settings reply is targeted to its requester: show the lock and “Only you can see this message” above the Adaptive Card. Show separate sections for repository and model. An unset repository reads “Not set” with a Choose repository action; a configured repository has Change and Clear. The model always shows a selection (initially GPT-6.1 Sol) and has Change but no Clear. Save applies the edit to future conversations; Cancel keeps the saved defaults.
+
 **Agents send rich, interactive content via the [Adaptive Cards framework](https://adaptivecards.microsoft.com/)** — the format the Teams team recommends for agent-authored content. When the user asks you to have an agent send content (status summaries, ticket details, action prompts, etc.), reach for an adaptive card rather than freeform text when the content is structured.
 
 In the prototype's message model, adaptive cards attach to a message via `message.cards` — an array of card objects. The renderer (in `MessageRow.jsx`) currently supports:
