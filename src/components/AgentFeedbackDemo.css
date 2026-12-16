@@ -1,41 +1,43 @@
 .feedback-demo {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   height: 100%;
 }
 
-.feedback-demo-tools {
-  max-height: 32vh;
-  overflow: auto;
-  border-top: 1px solid var(--teams-border);
+.feedback-demo-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  border-bottom: 1px solid var(--teams-border);
   background: var(--teams-nav-panel);
   color: var(--teams-text-tertiary);
   font-size: 12px;
 }
 
+.feedback-demo-tools { grid-area: 1 / 1 / 2 / -1; min-width: 0; }
+.feedback-demo-toolbar .feedback-demo-reset { grid-area: 1 / 2; margin: 5px 12px; }
+
 .feedback-demo-tools summary {
-  padding: 6px 16px;
+  width: fit-content;
+  padding: 7px 16px;
   cursor: pointer;
   font-weight: 600;
 }
 
 .feedback-demo-tools summary span,
-.feedback-demo-heading p {
+.feedback-demo-panel p {
   color: var(--teams-text-secondary);
   font-weight: 400;
 }
 
-.feedback-demo-panel { padding: 4px 16px 12px; }
-
-.feedback-demo-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+.feedback-demo-panel {
+  max-height: 30vh;
+  overflow: auto;
+  padding: 4px 16px 12px;
 }
 
 .feedback-demo-panel pre {
+  margin-top: 8px;
   padding: 8px 12px;
   border: 1px solid var(--teams-border-light);
   border-radius: 4px;

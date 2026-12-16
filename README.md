@@ -36,7 +36,7 @@ With the dev server running, open [the feedback clickthrough](http://localhost:5
 | Type a draft, then use **Not now**, **X**, **Escape**, or click outside | Unsent edits are discarded; the rating and any previously submitted details remain. |
 | Pick the opposite thumb | The same response's rating is updated, not counted twice. Pick the selected thumb again to revisit its optional details. |
 
-Use **Tab** to reach the controls and **Enter** or **Space** to rate. Closing the dialog returns focus to the thumb that opened it. Expand **Prototype tools** below the Teams window to inspect the simulated payload; **Reset demo** clears it and returns to the example conversation. Data exists only in page memory and is never sent. Use fictitious comments and email addresses when presenting.
+Use **Tab** to reach the controls and **Enter** or **Space** to rate. Closing the dialog returns focus to the thumb that opened it. Click **Reset demo** at the top right, above the Teams title bar, to clear all feedback and return to the original GitHub Copilot conversation. You don't need to expand **Prototype tools** to reset; expand it only to inspect the simulated payload. Data exists only in page memory and is never sent. Use fictitious comments and email addresses when presenting.
 
 ### Commands
 
