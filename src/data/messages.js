@@ -5,6 +5,23 @@
 // Secondary threads: Morgan Collective (Alex's consultancy), the Conversational
 // AI working-group advisory engagement, and general practitioner chatter.
 export const messagesByContact = {
+  'github-copilot': [
+    {
+      id: 'handoff-question', senderId: 'me', time: 'Today 9:18 AM',
+      text: 'can you check the handoff timeout fix for JIRA-4552? what should Emma test before we call it ready?',
+    },
+    {
+      id: 'handoff-answer', senderId: 'github-copilot', time: 'Today 9:19 AM',
+      subject: 'Handoff timeout: what to test in staging',
+      text: 'The change in northwind/agent-handoff reuses the original request ID on a retry. If the first handoff succeeded but its acknowledgment arrived late, the retry should pick up the same task instead of creating a second one.\n\nFor the smoke test, have Emma delay the acknowledgment past the timeout, then let the retry finish. Look for one task in the receiving agent and one completion in the original thread. Two tasks would still block the April 25 rollout.',
+      link: {
+        source: 'github',
+        title: 'Handle delegation timeout during agent handoff',
+        subtitle: 'northwind/agent-handoff · JIRA-4552',
+      },
+    },
+  ],
+
   // ── Sarah Chen — design lead ──────────────────────────────────────────
   1: [
     { id: 1, senderId: 1, text: 'Hey! Have you had a chance to look at the new mockups for the dashboard?', time: 'Mon 10:12 AM' },

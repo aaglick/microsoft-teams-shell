@@ -1,0 +1,64 @@
+.agent-feedback {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--teams-border-light);
+  white-space: normal;
+}
+
+.feedback-thumb {
+  width: 32px;
+  height: 32px;
+  color: var(--teams-text-tertiary);
+}
+
+.feedback-thumb:focus-visible {
+  outline: 2px solid var(--teams-brand);
+  outline-offset: -2px;
+}
+
+.feedback-thumb .feedback-thumb-fill,
+.feedback-thumb[aria-pressed="true"] .feedback-thumb-outline {
+  display: none;
+}
+
+.feedback-thumb[aria-pressed="true"] .feedback-thumb-fill {
+  display: block;
+  color: var(--teams-brand);
+}
+
+@media (hover: hover) {
+  .feedback-thumb:hover .feedback-thumb-outline { display: none; }
+  .feedback-thumb:hover .feedback-thumb-fill { display: block; color: var(--teams-brand); }
+}
+
+.feedback-status,
+.feedback-receipt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feedback-status {
+  margin-inline-start: 4px;
+  color: var(--teams-text-secondary);
+  font-size: 12px;
+}
+
+.feedback-receipt {
+  color: var(--teams-text-primary);
+  font-weight: 600;
+}
+
+.feedback-form-hint {
+  margin-top: 4px;
+  color: var(--teams-text-secondary);
+}
+
+.feedback-form-fields {
+  display: grid;
+  gap: 20px;
+  padding-block: 4px 8px;
+}

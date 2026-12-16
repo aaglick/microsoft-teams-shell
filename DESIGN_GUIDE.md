@@ -159,6 +159,14 @@ Reaction pills render under the bubble (left-aligned for others' messages, right
 
 - **Hover toolbar** (`MessageActions`) appears above the bubble on hover: four quick-reaction emojis (`👍 ❤️ 😂 😮`), a full emoji-picker trigger, a divider, then `Edit` and `More options`. Quick reactions toggle the current-user flag on that emoji when clicked.
 
+### Agent response ratings
+
+Ratings are feedback to an agent, not emoji reactions visible to the chat. Place the outlined Fluent Like/Dislike pair at the foot of the response, inside the bubble. On pointer hover, the hovered icon fills with Teams purple; only activation records a rating. After dismissal, the selected thumb stays filled and exposes its pressed state to assistive technology without adding a rating receipt to the message footer.
+
+Open the optional details dialog immediately after capture, over a translucent backdrop that keeps the Teams shell visible. Show “Feedback recorded” only in the dialog and label both the comment and follow-up email as optional. Keep **Submit Feedback** for the optional details, with **Not now**, a labeled close button, and Escape for dismissal. Dismissing a draft never undoes the rating. Keep presenter controls in a strip above the Teams title bar: collapsible payload on the left, **Reset demo** on the right even when the payload is collapsed.
+
+Keep the production placeholders in the optional fields: “Be as specific as you can so we can keep improving your experience.” for the comment and `name@domain.com` for the email.
+
 ### Thread reply indicator
 
 Under a bubble that has replies (channel posts with `replies`, private agent threads with a `threadReply` badge), a small pill shows:

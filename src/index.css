@@ -32,7 +32,8 @@ html, body, #root {
   overflow: hidden;
 }
 
-.fluent-root {
+/* Fluent copies the provider class to portals; only the app should fill the window. */
+#root > .fluent-root {
   width: 100%;
   height: 100%;
 }

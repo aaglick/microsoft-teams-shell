@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { agentLogos } from '../shared/agentLogos'
-import { contacts, currentUser } from '../data/contacts'
+import { contacts, currentUser } from '../data'
 import { Avatar, LinkCard, PrivateDisclaimer, Check, ChainOfThought } from './common'
 import MessageActions from './MessageActions'
+import AgentFeedback from './AgentFeedback'
 
 // Office-app icon tiles for adaptive cards that represent generated artifacts.
 // Letter + brand color is enough at this scale; swap in real Fluent app glyphs
@@ -169,7 +170,7 @@ function ThreadReplyBadge({ reply, onClick }) {
   )
 }
 
-export default function MessageRow({ message, activeContact, onOpenThread }) {
+export default function MessageRow({ message, activeContact, onOpenThread, feedback, sessionId = null }) {
   const isMe = message.senderId === 'me'
   const isMultiParty = activeContact.isGroup || activeContact.isChannel
   const sender = isMe
@@ -188,6 +189,9 @@ export default function MessageRow({ message, activeContact, onOpenThread }) {
     })
   }
   const reactions = buildReactionList(message.reactions, myReactions)
+  const feedbackKey = feedback && !isMe && sender?.isAgent
+    ? JSON.stringify([activeContact.id, sessionId, message.id])
+    : null
 
   return (
     <div
@@ -286,6 +290,17 @@ export default function MessageRow({ message, activeContact, onOpenThread }) {
           )}
           {message.chainOfThought && (
             <ChainOfThought steps={message.chainOfThought} />
+          )}
+          {feedbackKey && (
+            <AgentFeedback
+              key={feedbackKey}
+              agent={sender}
+              record={feedback.records[feedbackKey]}
+              onRate={rating => feedback.save(feedbackKey, {
+                chatId: activeContact.id, sessionId, messageId: message.id, agentId: sender.id, rating,
+              })}
+              onSendDetails={details => feedback.save(feedbackKey, details)}
+            />
           )}
         </div>
         {reactions.length > 0 && (

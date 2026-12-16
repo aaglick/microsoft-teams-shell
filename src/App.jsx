@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react'
-import { agentSessions as initialSessions, activityEvents as seedActivityEvents } from './data'
+import { agentSessions as initialSessions, activityEvents as seedActivityEvents, githubCopilot } from './data'
 import NavRail from './components/NavRail'
 import ChatList from './components/ChatList'
 import ChatView from './components/ChatView'
@@ -8,10 +8,11 @@ import TitleBar from './components/TitleBar'
 import { FreModal } from './components/common'
 import './App.css'
 
-export default function App() {
+export default function App({ feedback }) {
+  const initialChatId = feedback ? githubCopilot.id : 1
   const [activeView, setActiveView] = useState('chat') // 'chat' | 'activity'
-  const [activeChatId, setActiveChatId] = useState(1)
-  const [readChatIds, setReadChatIds] = useState(() => new Set([1]))
+  const [activeChatId, setActiveChatId] = useState(initialChatId)
+  const [readChatIds, setReadChatIds] = useState(() => new Set([initialChatId]))
   const [sessions, setSessions] = useState(initialSessions)
   const [dynamicSessionMessages, setDynamicSessionMessages] = useState({})
   // Activity feed: persist which events the user has opened so unread decorations clear.
@@ -24,7 +25,7 @@ export default function App() {
   // FRE shows on every load while iterating on the prototype — dismiss only
   // hides it for the current session. Swap to localStorage gating later if a
   // real first-run-only behavior is needed.
-  const [showFre, setShowFre] = useState(true)
+  const [showFre, setShowFre] = useState(!feedback)
 
   const dismissFre = useCallback(() => setShowFre(false), [])
 
@@ -99,6 +100,7 @@ export default function App() {
             activeChatId={activeChatId}
             onSelectChat={selectChat}
             readChatIds={readChatIds}
+            featuredChatId={feedback ? githubCopilot.id : null}
           />
         )}
         <ChatView
@@ -111,6 +113,7 @@ export default function App() {
           dynamicSessionMessages={dynamicSessionMessages}
           navIntent={navIntent}
           clearNavIntent={clearNavIntent}
+          feedback={feedback}
         />
       </div>
       {showFre && (
