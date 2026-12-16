@@ -165,6 +165,8 @@ Ratings are feedback to an agent, not emoji reactions visible to the chat. Place
 
 Open the optional details dialog immediately after capture, over a translucent backdrop that keeps the Teams shell visible. Show “Feedback recorded” only in the dialog and label both the comment and follow-up email as optional. Keep **Submit Feedback** for the optional details, with **Not now**, a labeled close button, and Escape for dismissal. Dismissing a draft never undoes the rating. Keep presenter-only payload and reset controls outside the Teams window.
 
+Keep the production placeholders in the optional fields: “Be as specific as you can so we can keep improving your experience.” for the comment and `name@domain.com` for the email.
+
 ### Thread reply indicator
 
 Under a bubble that has replies (channel posts with `replies`, private agent threads with a `threadReply` badge), a small pill shows:

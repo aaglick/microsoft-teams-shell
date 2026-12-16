@@ -43,7 +43,7 @@ function FeedbackDialog({ recipient, record, onDismiss, onSend }) {
                   <Textarea
                     rows={4}
                     resize="vertical"
-                    placeholder="What worked well, or what could be better?"
+                    placeholder="Be as specific as you can so we can keep improving your experience."
                     value={comment}
                     onChange={(_, data) => setComment(data.value)}
                   />
