@@ -31,12 +31,12 @@ function FeedbackDialog({ recipient, record, onDismiss, onSend }) {
         <form onSubmit={submit}>
           <DialogBody>
             <DialogTitle action={<IconButton label="Close feedback" onClick={onDismiss}><Close /></IconButton>}>
-              Feedback to {recipient}
+              Submit feedback to {recipient}
             </DialogTitle>
             <DialogContent>
               <div className="feedback-form-fields">
                 <div id={descriptionId}>
-                  <div className="feedback-receipt"><CheckCircle size={16} /> Rating recorded</div>
+                  <div className="feedback-receipt"><CheckCircle size={16} /> Feedback recorded</div>
                   <p className="feedback-form-hint">You can close this window or share more about this response.</p>
                 </div>
                 <Field label="Anything you want to share? (optional)">
@@ -55,7 +55,7 @@ function FeedbackDialog({ recipient, record, onDismiss, onSend }) {
             </DialogContent>
             <DialogActions>
               <Button type="button" onClick={onDismiss}>Not now</Button>
-              <Button type="submit" appearance="primary" disabled={!hasDetails}>Send details</Button>
+              <Button type="submit" appearance="primary" disabled={!hasDetails}>Submit Feedback</Button>
             </DialogActions>
           </DialogBody>
         </form>
@@ -99,7 +99,7 @@ export default function AgentFeedback({ agent, record, onRate, onSendDetails }) 
         </Tooltip>
       ))}
       <span className="feedback-status" role="status">
-        {record && <><CheckCircle size={14} /> {detailsSent ? 'Details sent' : 'Rating recorded'}</>}
+        {detailsSent && <><CheckCircle size={14} /> Details sent</>}
       </span>
       {open && (
         <FeedbackDialog

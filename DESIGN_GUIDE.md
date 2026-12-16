@@ -161,9 +161,9 @@ Reaction pills render under the bubble (left-aligned for others' messages, right
 
 ### Agent response ratings
 
-Ratings are feedback to an agent, not emoji reactions visible to the chat. Place the outlined Fluent Like/Dislike pair at the foot of the response, inside the bubble. On pointer hover, the hovered icon fills with Teams purple; only activation records a rating. The selected thumb stays filled after the pointer leaves and exposes its pressed state to assistive technology. A quiet check and “Rating recorded” distinguish saved feedback from a hover preview.
+Ratings are feedback to an agent, not emoji reactions visible to the chat. Place the outlined Fluent Like/Dislike pair at the foot of the response, inside the bubble. On pointer hover, the hovered icon fills with Teams purple; only activation records a rating. After dismissal, the selected thumb stays filled and exposes its pressed state to assistive technology without adding a rating receipt to the message footer.
 
-Open the optional details dialog immediately after capture. Repeat “Rating recorded” in the dialog and label both the comment and follow-up email as optional. Use **Send details** and **Not now**, plus a labeled close button and Escape. Dismissing a draft never undoes the rating. Keep presenter-only payload and reset controls outside the Teams window.
+Open the optional details dialog immediately after capture, over a translucent backdrop that keeps the Teams shell visible. Show “Feedback recorded” only in the dialog and label both the comment and follow-up email as optional. Keep **Submit Feedback** for the optional details, with **Not now**, a labeled close button, and Escape for dismissal. Dismissing a draft never undoes the rating. Keep presenter-only payload and reset controls outside the Teams window.
 
 ### Thread reply indicator
 
