@@ -25,6 +25,19 @@ npm run dev
 
 Opens at http://localhost:5173.
 
+### One-click agent feedback demo
+
+With the dev server running, open [the feedback clickthrough](http://localhost:5173/?demo=agent-feedback) (use the port printed by Vite if it differs). It opens directly in a GitHub Copilot chat about Northwind's handoff timeout. The URL without `?demo=agent-feedback` still opens the original shell.
+
+| Try it | What to expect |
+|---|---|
+| Click **Like** or **Dislike**, then **Not now** | The first click records the rating. The selected thumb stays filled. |
+| Choose either thumb, write a comment, then **Send details** | The comment and optional follow-up email are attached to the same rating. |
+| Type a draft, then use **Not now**, **X**, **Escape**, or click outside | Unsent edits are discarded; the rating and any previously submitted details remain. |
+| Pick the opposite thumb | The same response's rating is updated, not counted twice. Pick the selected thumb again to revisit its optional details. |
+
+Use **Tab** to reach the controls and **Enter** or **Space** to rate. Closing the dialog returns focus to the thumb that opened it. Expand **Prototype tools** below the Teams window to inspect the simulated payload; **Reset demo** clears it and returns to the example conversation. Data exists only in page memory and is never sent. Use fictitious comments and email addresses when presenting.
+
 ### Commands
 
 | Command | What it does |

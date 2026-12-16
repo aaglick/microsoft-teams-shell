@@ -221,6 +221,11 @@
 
 .chat-list-item {
   display: flex;
+  width: calc(100% - 16px);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   align-items: center;
   gap: 10px;
   height: 32px;

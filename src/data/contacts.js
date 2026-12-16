@@ -11,6 +11,16 @@ export const currentUser = {
   status: 'available',
 }
 
+export const githubCopilot = {
+  id: 'github-copilot',
+  name: 'GitHub Copilot',
+  isAgent: true,
+  avatar: `${base}avatars/github-copilot.svg`,
+  logoInset: true,
+  description: 'Coding assistant from GitHub',
+  feedbackRecipient: 'GitHub',
+}
+
 export const contacts = [
   { id: 1, name: 'Sarah Chen', initials: 'SC', color: '#6264A7', status: 'available', avatar: `${base}avatars/sarah-chen.jpg` },
   { id: 2, name: 'Claude', initials: null, color: '#D97757', status: null, isAgent: true, logo: 'claude', avatar: `${base}avatars/claude.png`, description: 'AI assistant by Anthropic' },
@@ -49,6 +59,7 @@ export const contacts = [
   { id: 31, name: 'Figma', initials: null, color: '#FFFFFF', status: null, isAgent: true, logo: 'figma', avatar: `${base}avatars/figma.png`, logoInset: true, description: 'Design files and component libraries' },
   { id: 32, name: 'Cowork', initials: null, color: '#FFFFFF', status: null, isAgent: true, logo: 'cowork', avatar: `${base}avatars/cowork.png`, logoInset: true, description: 'Async collaboration and document workflows' },
   { id: 33, name: 'AC Test', initials: 'AC', color: '#5B5FC7', status: null, isGroup: true, memberCount: 5 },
+  githubCopilot,
 ]
 
 // Teams the user belongs to. Each team has a list of channels (by contact id,

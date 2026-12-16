@@ -50,7 +50,7 @@ function SectionHeader({ label, collapsed, onToggle }) {
   )
 }
 
-export default function ChatList({ activeChatId, onSelectChat, readChatIds }) {
+export default function ChatList({ activeChatId, onSelectChat, readChatIds, featuredChatId }) {
   const isUnread = (bold, contactId) => bold && !readChatIds?.has(contactId)
   const [collapsed, setCollapsed] = useState(() => new Set())
   const isCollapsed = (key) => collapsed.has(key)
@@ -65,15 +65,17 @@ export default function ChatList({ activeChatId, onSelectChat, readChatIds }) {
     const contact = contacts.find(c => c.id === chat.contactId)
     const unread = isUnread(chat.bold, contact.id)
     return (
-      <div
+      <button
+        type="button"
         key={contact.id}
         className={`chat-list-item ${contact.id === activeChatId ? 'selected' : ''}`}
+        aria-current={contact.id === activeChatId ? 'true' : undefined}
         onClick={() => onSelectChat(contact.id)}
       >
         <Avatar contact={contact} size={20} />
         <span className={`chat-item-name ${unread ? 'chat-item-bold' : ''}`}>{contact.name}</span>
         {unread && <span className="unread-dot" />}
-      </div>
+      </button>
     )
   }
 
@@ -147,6 +149,7 @@ export default function ChatList({ activeChatId, onSelectChat, readChatIds }) {
       />
 
       <div className="chat-list-items">
+        {!isCollapsed('favorites') && featuredChatId && renderItem({ contactId: featuredChatId })}
         {!isCollapsed('favorites') && favorites.map(renderItem)}
 
         {/* Project Northwind section */}
